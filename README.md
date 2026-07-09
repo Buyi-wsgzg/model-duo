@@ -11,6 +11,8 @@ Claude Code lets every subagent run on a different model than the session itself
 
 Both modes use the same `fable-advisor` agent — a read-only skeptic, consulted at commitment boundaries (architecture decisions, migrations, API designs, or a problem that's resisted two attempts). It never implements, only returns a verdict in under 300 words.
 
+**A note on reliability:** the "consult at commitment boundaries" rule in both modes is a plain-language instruction, not an enforced gate — Claude Code has no mechanism to force a subagent call, so the session decides for itself whether a given moment qualifies. In practice it can miss the trigger, especially many turns into a conversation. When you need a review to definitely happen, use `/model-duo:review` (below) instead of relying on the ambient doctrine to notice.
+
 ## Install
 
 ```
@@ -43,6 +45,15 @@ To make either doctrine always-on, add a line to your project's `CLAUDE.md`, e.g
 Before committing to any architecture decision, migration, or refactor
 touching 3+ files, consult the fable-advisor agent and act on its verdict.
 ```
+
+**Force a review** (guaranteed, no reliance on the session recognizing the moment):
+
+```
+/model-duo:review Should we migrate checkout sessions from Postgres to Redis,
+given we need sub-5ms reads and can't tolerate stale data?
+```
+
+This works regardless of which mode you're in — it skips straight to invoking `fable-advisor`, no self-judgment involved.
 
 ## FAQ
 

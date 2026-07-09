@@ -1,6 +1,6 @@
 {
   "name": "model-duo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Two lightweight Fable↔Sonnet dual-model patterns for Claude Code: advisor-only (cheap session, Fable consult at commitment boundaries) and architect (Fable orchestrates, Sonnet implements).",
   "author": {
     "name": "Buyi-wsgzg",
