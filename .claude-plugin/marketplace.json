@@ -1,0 +1,17 @@
+{
+  "name": "model-duo",
+  "metadata": {
+    "description": "Model-routing patterns for Claude Code: Fable/Sonnet advisor-only and architect modes."
+  },
+  "owner": {
+    "name": "TODO",
+    "url": "https://github.com/TODO"
+  },
+  "plugins": [
+    {
+      "name": "model-duo",
+      "source": "./",
+      "description": "Two Fable↔Sonnet dual-model modes: advisor-only and architect."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "model-duo",
+  "version": "1.0.0",
+  "description": "Two lightweight Fable↔Sonnet dual-model patterns for Claude Code: advisor-only (cheap session, Fable consult at commitment boundaries) and architect (Fable orchestrates, Sonnet implements).",
+  "author": {
+    "name": "TODO",
+    "url": "https://github.com/TODO"
+  },
+  "homepage": "https://github.com/TODO/model-duo",
+  "license": "MIT",
+  "keywords": ["agents", "model-routing", "fable", "sonnet", "advisor", "architect", "orchestration"]
+}
