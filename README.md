@@ -19,8 +19,8 @@ Advisor-only mode is separate from those implementation choices: the current Cla
 ## Install
 
 ```
-claude plugin marketplace add <path-to-this-repo-or-future-github-repo>
-claude plugin install model-duo
+claude plugin marketplace add https://github.com/Buyi-wsgzg/model-duo.git
+claude plugin install model-duo@model-duo
 ```
 
 ## Use it
