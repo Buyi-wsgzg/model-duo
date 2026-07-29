@@ -1,12 +1,12 @@
 {
   "name": "model-duo",
-  "version": "1.1.0",
-  "description": "Two lightweight Fable↔Sonnet dual-model patterns for Claude Code: advisor-only (cheap session, Fable consult at commitment boundaries) and architect (Fable orchestrates, Sonnet implements).",
+  "version": "1.2.0",
+  "description": "Three peer Fable architect modes with Sonnet 5, Opus 5, or Codex implementation.",
   "author": {
     "name": "Buyi-wsgzg",
     "url": "https://github.com/Buyi-wsgzg"
   },
   "homepage": "https://github.com/Buyi-wsgzg/model-duo",
   "license": "MIT",
-  "keywords": ["agents", "model-routing", "fable", "sonnet", "advisor", "architect", "orchestration"]
+  "keywords": ["agents", "model-routing", "fable", "sonnet", "opus", "codex", "advisor", "orchestration"]
 }

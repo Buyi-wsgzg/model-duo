@@ -1,7 +1,7 @@
 {
   "name": "model-duo",
   "metadata": {
-    "description": "Model-routing patterns for Claude Code: Fable/Sonnet advisor-only and architect modes."
+    "description": "Three peer Fable architect modes with Sonnet 5, Opus 5, or Codex implementation."
   },
   "owner": {
     "name": "Buyi-wsgzg",
@@ -11,7 +11,7 @@
     {
       "name": "model-duo",
       "source": "./",
-      "description": "Two Fable↔Sonnet dual-model modes: advisor-only and architect."
+      "description": "Peer architect-sonnet, architect-opus, and architect-codex routing modes."
     }
   ]
 }

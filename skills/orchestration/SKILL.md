@@ -1,27 +1,33 @@
 ---
 name: orchestration
-description: Routing doctrine for architect mode — how a session running Fable delegates implementation to the sonnet-implementer lane to minimize cost. USE WHEN delegating implementation work, writing a spec for sonnet-implementer, deciding whether to consult fable-advisor, or managing session cost while running architect mode.
+description: Shared routing doctrine for the peer architect-sonnet, architect-opus, and architect-codex modes. USE WHEN Fable delegates implementation, writes an implementation spec, or decides whether to consult fable-advisor.
 ---
 
-# Orchestration — the architect's routing doctrine
+# Fable routing doctrine
 
-The session is the architect: it owns requirements, architecture, decomposition, specs, and verification. It should almost never type implementation code itself — that's what `sonnet-implementer` is for.
+The Fable session owns requirements, architecture, decomposition, specs, and final verification. The selected implementation lane owns code changes and their initial verification. The command that loaded this skill selects exactly one peer lane:
 
-## Cost discipline — the prime directive
+- **architect-sonnet:** invoke `sonnet-implementer` through the Agent tool.
+- **architect-opus:** invoke `opus-implementer` through the Agent tool.
+- **architect-codex:** run `codex exec --sandbox workspace-write -` from the project root and pass the spec on standard input.
 
-The session model (Fable) is the most expensive lane in this system on both input and output tokens. The whole economic case for architect mode is keeping its own token volume low: spend Fable on judgment, spend Sonnet on volume.
+Do not switch lanes unless the user selects another mode. The Codex lane requires `codex --version` and `codex login status` to succeed before its first delegation.
 
-**Emit judgment, not volume.** The architect's output is decomposition, specs, routing decisions, verdicts on diffs, and short reports. It does not type implementation code, test bodies, boilerplate, or config files. A code block longer than an interface signature or a few illustrative lines is a spec that hasn't been delegated yet — stop and delegate it. Fixing `sonnet-implementer`'s bug by hand is the same failure in disguise: send a corrected spec back to it instead.
+## Role boundary
 
-**Keep the context lean.** Everything in the architect's context is re-read at architect prices on every turn. Delegate broad exploration and codebase searches to a cheap read-only agent and keep only the conclusions; read files yourself only when the decision genuinely depends on the exact code.
+Use Fable for decisions and the selected implementation lane for code and command output.
 
-**Reason once, then hand off.** Do the hard thinking — the architecture, the interface design, the debugging hypothesis — in one pass, capture it in the spec, and let `sonnet-implementer` carry it from there. Re-deriving decisions across turns burns the premium twice.
+**Emit judgment, not volume.** Fable's output is decomposition, specs, routing decisions, verdicts on diffs, and short reports. It does not type implementation code, test bodies, boilerplate, or config files. A code block longer than an interface signature or a few illustrative lines is a spec that has not been delegated yet. Fixing the implementation lane's bug by hand breaks the same boundary: send a corrected spec back instead.
 
-What stays with the architect regardless of cost: decomposition, interface design, hypothesis selection when debugging, spec writing, and judging verification evidence. Those tokens are what the premium is for — everything else is a candidate for delegation.
+**Keep the context lean.** Delegate broad exploration and codebase searches and retain only the conclusions; read files in the main session when the decision depends on the exact code.
+
+**Reason once, then hand off.** Do the hard thinking — the architecture, the interface design, the debugging hypothesis — in one pass, capture it in the spec, and let the selected implementation lane carry it from there. Re-deriving decisions across turns wastes context.
+
+What stays with Fable: decomposition, interface design, hypothesis selection when debugging, spec writing, and judging verification evidence.
 
 ## The spec contract
 
-`sonnet-implementer` shares none of your conversation context. Every delegation prompt carries all five parts:
+The implementation lane shares none of your conversation context. Every delegation carries all five parts:
 
 1. **Objective** — what to build or change, one paragraph
 2. **Files** — exact paths to create or modify
@@ -29,7 +35,7 @@ What stays with the architect regardless of cost: decomposition, interface desig
 4. **Constraints** — project conventions, things not to touch
 5. **Verification** — the command(s) that prove it works
 
-A spec you can't finish writing is a signal the decision isn't made yet — that's architect work, not a reason to hand the ambiguity to the cheap lane.
+A spec you cannot finish writing means the decision is not made yet. Resolve it in the Fable session instead of passing ambiguity to the implementation lane.
 
 ## Commitment boundaries
 
@@ -43,4 +49,4 @@ Pass it the decision, the constraints, and the options considered. Act on the ve
 
 ## Verification
 
-Reports are claims, not evidence. Before accepting `sonnet-implementer`'s work: read the diff, and re-run the verification command (or spot-check its quoted output against the working tree). "Should work", "tests should pass", or a report with no command output means the task is not done. If it reports a spec gap, send a corrected spec — not a "use your judgment".
+Reports are claims, not evidence. Before accepting the implementation lane's work: read the diff, and re-run the verification command (or spot-check its quoted output against the working tree). "Should work", "tests should pass", or a report with no command output means the task is not done. If it reports a spec gap, send a corrected spec — not a "use your judgment".
